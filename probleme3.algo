@@ -1,0 +1,45 @@
+ALGORITHME SommeElementsDistincts
+VAR
+    ensemble1, ensemble2 : TABLEAU DE ENTIER
+    somme : ENTIER
+    taille1, taille2, i : ENTIER
+
+FONCTION est_present(tableau, taille, valeur) : BOOLÉEN
+VAR
+    i : ENTIER
+DEBUT
+    POUR i DE 0 À taille - 1 FAIRE
+        SI tableau[i] = valeur ALORS
+            RETOURNER VRAI
+        FIN SI
+    FIN POUR
+    RETOURNER FAUX
+FIN FONCTION
+
+DEBUT
+    // Initialisation des ensembles
+    ensemble1 ← [3, 1, 7, 9]
+    ensemble2 ← [2, 4, 1, 9, 3]
+    
+    taille1 ← longueur(ensemble1)
+    taille2 ← longueur(ensemble2)
+
+    somme ← 0
+
+    // Ajouter les éléments uniques de ensemble1
+    POUR i DE 0 À taille1 - 1 FAIRE
+        SI NON est_present(ensemble2, taille2, ensemble1[i]) ALORS
+            somme ← somme + ensemble1[i]
+        FIN SI
+    FIN POUR
+
+    // Ajouter les éléments uniques de ensemble2
+    POUR i DE 0 À taille2 - 1 FAIRE
+        SI NON est_present(ensemble1, taille1, ensemble2[i]) ALORS
+            somme ← somme + ensemble2[i]
+        FIN SI
+    FIN POUR
+
+    // Affichage du résultat
+    ECRIRE "Somme des éléments distincts : ", somme
+FIN

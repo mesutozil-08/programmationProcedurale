@@ -1,0 +1,48 @@
+ALGORITHME SommeDesElementsDistincts
+VAR
+    ensemble1, ensemble2, union, distincts :INTEGER;
+    taille1, taille2, i, somme : ENTIER
+DEBUT
+    // Initialisation des ensembles
+    ensemble1 ← [3, 1, 7, 9]
+    ensemble2 ← [2, 4, 1, 9, 3]
+    
+    taille1 ← longueur(ensemble1)
+    taille2 ← longueur(ensemble2)
+
+    // Fusion des deux ensembles dans "union"
+    union ← ensemble1 + ensemble2
+    
+    // Initialisation du tableau des éléments distincts
+    distincts ← []
+    
+    // Trouver les éléments distincts
+    POUR i DE 0 À longueur(union) - 1 FAIRE
+        SI (nombreOccurrences(union, union[i]) = 1) ALORS
+            Ajouter(distincts, union[i])
+        FIN SI
+    FIN POUR
+
+    // Calcul de la somme des éléments distincts
+    somme ← 0
+    POUR i DE 0 À longueur(distincts) - 1 FAIRE
+        somme ← somme + distincts[i]
+    FIN POUR
+
+    // Affichage du résultat
+    ECRIRE "Somme des éléments distincts : ", somme
+FIN
+
+// Fonction pour compter le nombre d'occurrences d'un élément dans un tableau
+FONCTION nombreOccurrences(tableau, valeur)
+VAR
+    count, i : ENTIER
+DEBUT
+    count ← 0
+    POUR i DE 0 À longueur(tableau) - 1 FAIRE
+        SI tableau[i] = valeur ALORS
+            count ← count + 1
+        FIN SI
+    FIN POUR
+    RETOURNER count
+FIN FONCTION

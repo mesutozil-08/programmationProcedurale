@@ -1,0 +1,50 @@
+ALGORITHME ProduitScalaire
+VAR
+    n, m, i, j : ENTIER
+    v1, v2 : TABLEAU DE RÉELS
+    ps : RÉEL
+
+// Procédure pour calculer le produit scalaire (passage par référence pour `ps`)
+PROCÉDURE dot_product(v1 : TABLEAU DE RÉELS, v2 : TABLEAU DE RÉELS, n : ENTIER, ps : RÉEL REF)
+VAR
+    i : ENTIER
+DEBUT
+    ps ← 0
+    POUR i DE 0 À n - 1 FAIRE
+        ps ← ps + (v1[i] * v2[i])
+    FIN POUR
+FIN PROCÉDURE
+
+DEBUT
+    ECRIRE "Entrer le nombre de paires de vecteurs :"
+    LIRE m  // Nombre de paires à tester
+    
+    POUR j DE 1 À m FAIRE
+        ECRIRE "Entrer la dimension des vecteurs :"
+        LIRE n
+        
+        // Déclaration des vecteurs
+        DECLARER v1[n], v2[n]
+
+        // Lecture des vecteurs
+        ECRIRE "Entrer les composantes du premier vecteur :"
+        POUR i DE 0 À n - 1 FAIRE
+            LIRE v1[i]
+        FIN POUR
+
+        ECRIRE "Entrer les composantes du deuxième vecteur :"
+        POUR i DE 0 À n - 1 FAIRE
+            LIRE v2[i]
+        FIN POUR
+
+        // Appel de la procédure pour calculer le produit scalaire
+        dot_product(v1, v2, n, ps)
+
+        // Vérification de l'orthogonalité
+        SI ps = 0 ALORS
+            ECRIRE "Les vecteurs sont orthogonaux."
+        SINON
+            ECRIRE "Les vecteurs ne sont pas orthogonaux."
+        FIN SI
+    FIN POUR
+FIN

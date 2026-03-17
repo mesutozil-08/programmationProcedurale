@@ -1,0 +1,44 @@
+ALGORITHME ProduitScalaire_Procédure
+VAR
+    v1, v2 : TABLEAU DE RÉELS
+    ps : RÉEL
+    n, i : ENTIER
+
+PROCÉDURE dot_product(v1, v2, n, ps)
+VAR
+    i : ENTIER
+DEBUT
+    ps ← 0
+    POUR i DE 0 À n - 1 FAIRE
+        ps ← ps + (v1[i] * v2[i])
+    FIN POUR
+FIN PROCÉDURE
+
+DEBUT
+    // Lire la dimension des vecteurs
+    ECRIRE "Entrer la taille des vecteurs :"
+    LIRE n
+    
+    // Initialisation des vecteurs
+    DECLARER v1[n], v2[n]
+    
+    ECRIRE "Entrer les composantes du premier vecteur :"
+    POUR i DE 0 À n - 1 FAIRE
+        LIRE v1[i]
+    FIN POUR
+
+    ECRIRE "Entrer les composantes du deuxième vecteur :"
+    POUR i DE 0 À n - 1 FAIRE
+        LIRE v2[i]
+    FIN POUR
+
+    // Appel de la procédure dot_product
+    dot_product(v1, v2, n, ps)
+
+    // Vérification de l'orthogonalité
+    SI ps = 0 ALORS
+        ECRIRE "Les vecteurs sont orthogonaux."
+    SINON
+        ECRIRE "Les vecteurs ne sont pas orthogonaux."
+    FIN SI
+FIN
